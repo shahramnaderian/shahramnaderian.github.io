@@ -27,6 +27,13 @@ body[dir="ltr"]{font-family:Arial,Tahoma,sans-serif}body[dir="ltr"] .navbtn{text
 <button class="navbtn" data-page="estimate">▦ <span>متره کابل</span></button>
 <div class="sidefoot">نسخه آزمایشی ۰.۴ · اطلاعات پروژه فقط در همین مرورگر ذخیره می‌شود.</div></aside>
 <div class="main">
+<article class="panel" id="standardProfilePanel" aria-labelledby="standardProfileTitle" style="margin-bottom:14px">
+<h3 id="standardProfileTitle">مبنای استاندارد محاسبات</h3>
+<p class="desc">پروفایل مبنا را برای ثبت در گزارش‌ها انتخاب کنید. انتخاب پروفایل به‌تنهایی به معنی اعمال جداول یا تأیید انطباق نیست.</p>
+<div class="fields"><div class="field"><label for="standardProfile">پروفایل استاندارد</label><select id="standardProfile"><option value="iec">بین‌المللی — IEC</option><option value="iran">ایران — مقررات ملی و استانداردهای ملی</option></select></div></div>
+<p id="standardProfileStatus" class="note" role="status" aria-live="polite"></p>
+</article>
+
 <div class="stats"><div class="stat"><b id="projectCount">۰ پروژه</b><span>پروژه‌های ذخیره‌شده</span></div><div class="stat"><b>محاسبات شفاف</b><span>فرمول و فرضیات قابل مشاهده</span></div><div class="stat"><b>فارسی و موبایل‌پسند</b><span>بدون نیاز به نصب</span></div></div>
 <section class="page active" id="home"><div class="pagehead"><div><h2>داشبورد مهندس‌یار</h2><p>برای شروع، یک پروژه بسازید یا یکی از محاسبات سریع را باز کنید.</p></div><button class="btn teal" data-go="projects">＋ پروژه جدید</button></div>
 <div class="grid">
@@ -77,25 +84,32 @@ body[dir="ltr"]{font-family:Arial,Tahoma,sans-serif}body[dir="ltr"] .navbtn{text
 <div class="warning"><b>هشدار مهندسی:</b> این نسخه آزمایشی و کمک‌محاسباتی است. نتایج ساده‌شده را مبنای اجرای تأسیسات قرار ندهید. انتخاب کابل، فیوز، کلید، سیستم اتصال زمین و سایر تجهیزات باید توسط مهندس مسئول و با مراجعه به نسخه معتبر مقررات، استانداردهای مربوط و شرایط واقعی پروژه بررسی شود.</div>
 </div></div></main>
 <footer class="footer">© Shahram Naderian · مهندس‌یار برق · MVP 0.4 · <a href="https://shahramnaderian.github.io/">وب‌سایت اصلی</a></footer>
-<script src="./core.js"></script><script src="./i18n.js"></script>
+<script src="./core.js"></script><script src="./standard-profiles.js"></script><script src="./i18n.js"></script>
 <script>
 const $=id=>document.getElementById(id), num=id=>Number($(id).value), valid=(...v)=>v.every(x=>Number.isFinite(x)&&x>0);
 const fmt=x=>x.toLocaleString(document.documentElement.lang==='en'?'en-US':'fa-IR',{maximumFractionDigits:2});
 let latestCalculationReport=null;
+const standardProfileStorageKey='mohandesYarStandardProfileV1';
+function getSelectedStandardProfile(){try{return StandardProfiles.get(localStorage.getItem(standardProfileStorageKey)||'iec')}catch{return StandardProfiles.get('iec')}}
+function setSelectedStandardProfile(id){const profile=StandardProfiles.get(id);if(!profile)return false;try{localStorage.setItem(standardProfileStorageKey,id)}catch{};updateStandardProfileUI();return true}
+function updateStandardProfileUI(){const profile=getSelectedStandardProfile();const select=$('standardProfile'),status=$('standardProfileStatus');if(select)select.value=profile.id;if(status)status.textContent=profile.description+' وضعیت داده‌های مقرراتی: '+profile.dataStatus;return profile;}
+
 function show(id,title,detail='',report=null){
  if(document.documentElement.lang==='en'&&window.translateMohandesText){title=translateMohandesText(title);detail=translateMohandesText(detail)}
  const el=$(id);el.replaceChildren();
  const strong=document.createElement('strong');strong.textContent=title;el.append(strong);
  if(detail){const small=document.createElement('small');small.textContent=detail;el.append(small)}
  if(report){
-  latestCalculationReport={...report,title,displayResult:title,detail,generatedAt:new Date().toISOString()};
+  latestCalculationReport={...report,title,displayResult:title,detail,standardProfile:getSelectedStandardProfile().id,generatedAt:new Date().toISOString()};
   const button=document.createElement('button');button.type='button';button.className='btn alt';button.textContent='ساخت گزارش مستند';button.style.marginTop='9px';button.addEventListener('click',()=>renderCalculationReport(latestCalculationReport));el.append(button);
  }
 }
 function renderCalculationReport(report){
  const section=$('calculationReport');section.replaceChildren();section.hidden=false;
  const heading=document.createElement('h2');heading.textContent='گزارش محاسباتی مهندس‌یار برق';section.append(heading);
+ const profile=StandardProfiles.get(report.standardProfile||getSelectedStandardProfile().id);
  const sub=document.createElement('p');sub.textContent=report.title+' · نسخه MVP 0.4 · زمان تولید: '+new Date(report.generatedAt).toLocaleString('fa-IR');section.append(sub);
+ const profileLine=document.createElement('p');profileLine.textContent='پروفایل انتخاب‌شده: '+profile.label+' — '+profile.dataStatus;section.append(profileLine);
  const resultHeading=document.createElement('h3');resultHeading.textContent='نتیجه';section.append(resultHeading);
  const result=document.createElement('p');result.textContent=report.displayResult+' — '+report.detail;section.append(result);
  const inputHeading=document.createElement('h3');inputHeading.textContent='ورودی‌ها و واحدها';section.append(inputHeading);
@@ -105,7 +119,7 @@ function renderCalculationReport(report){
  const assumptionHeading=document.createElement('h3');assumptionHeading.textContent='فرض‌ها و محدودیت‌ها';section.append(assumptionHeading);
  const assumptions=document.createElement('ul');(report.assumptions||[]).forEach(item=>{const li=document.createElement('li');li.textContent=item;assumptions.append(li)});section.append(assumptions);
  const sourceHeading=document.createElement('h3');sourceHeading.textContent='مبنای مقرراتی و بازبینی';section.append(sourceHeading);
- const source=document.createElement('p');source.textContent='در این محاسبه از جدول یا حد مقرراتیِ تأییدشده استفاده نشده است. منبع مقرراتی: ثبت نشده. وضعیت: محاسبه مقدماتی و نیازمند بازبینی مهندس مسئول.';section.append(source);
+ const source=document.createElement('p');source.textContent='پروفایل انتخاب‌شده: '+profile.label+'. منابع ثبت‌شده: '+profile.references.join('؛ ')+'. در این نسخه هنوز هیچ جدول ظرفیت جریان، ضریب تصحیح یا حد حفاظتی از این منابع به موتور محاسبات متصل نشده است. وضعیت: محاسبه مقدماتی و نیازمند بازبینی مهندس مسئول.';section.append(source);
  const actions=document.createElement('div');actions.className='actions';const print=document.createElement('button');print.type='button';print.className='btn';print.textContent='چاپ / ذخیره PDF';print.addEventListener('click',()=>{document.body.classList.add('report-print');window.print()});const close=document.createElement('button');close.type='button';close.className='btn alt';close.textContent='بستن گزارش';close.addEventListener('click',()=>{section.hidden=true;document.body.classList.remove('report-print')});actions.append(print,close);section.append(actions);
  section.scrollIntoView({behavior:'smooth',block:'start'});
 }
@@ -117,8 +131,8 @@ const storageKey='mohandesYarProjectsV2';
 function getProjects(){try{return JSON.parse(localStorage.getItem(storageKey)||'[]')}catch{return []}}
 function setProjects(p){try{localStorage.setItem(storageKey,JSON.stringify(p));return true}catch{return false}}
 function renderProjects(){const ps=getProjects();$('projectCount').textContent=fmt(ps.length)+(document.documentElement.lang==='en'?' projects':' پروژه');const list=$('projectList'),recent=$('recentProjects');list.replaceChildren();recent.replaceChildren();if(!ps.length){list.className='empty';list.textContent='پروژه‌ای وجود ندارد.';recent.className='empty';recent.textContent='هنوز پروژه‌ای ثبت نشده است.';if(document.documentElement.lang==='en')setMohandesLanguage('en');return}
-list.className='';recent.className='';ps.slice().reverse().forEach((p,i)=>{const card=document.createElement('div');card.className='project-card';const title=document.createElement('strong');title.textContent=p.name;const meta=document.createElement('small');meta.textContent=[p.type,p.area?fmt(p.area)+' مترمربع':'زیربنا ثبت نشده',p.floors+' طبقه',p.supply,p.city].filter(Boolean).join(' · ');const del=document.createElement('button');del.className='btn alt';del.textContent='حذف';del.style.marginTop='8px';del.addEventListener('click',()=>{if(confirm('این پروژه از حافظه همین مرورگر حذف شود؟')){const all=getProjects();all.splice(all.findIndex(x=>x.id===p.id),1);setProjects(all);renderProjects()}});card.append(title,meta,del);list.append(card);if(i<3){const mini=document.createElement('div');mini.className='project-card';const t=document.createElement('strong');t.textContent=p.name;const m=document.createElement('small');m.textContent=p.type+' · '+p.floors+' طبقه';mini.append(t,m);recent.append(mini)}});if(document.documentElement.lang==='en')setMohandesLanguage('en')}
-$('projectForm').addEventListener('submit',e=>{e.preventDefault();const name=$('pName').value.trim(),area=$('pArea').value===''?null:Number($('pArea').value),floors=num('pFloors'),voltage=num('pVoltage');if(!name||floors<1||voltage<=0||(area!==null&&area<0)){ $('formMessage').textContent='لطفاً ورودی‌ها را بررسی کنید.';return}const p={id:Date.now().toString(),name,type:$('pType').value,area,floors,supply:$('pSupply').value,voltage,city:$('pCity').value.trim(),created:new Date().toISOString()};const all=getProjects();all.push(p);if(!setProjects(all)){$('formMessage').textContent='ذخیره‌سازی مرورگر در دسترس نیست؛ فضای ذخیره‌سازی را بررسی کنید.';return}$('formMessage').textContent='پروژه با موفقیت در همین مرورگر ذخیره شد.';e.target.reset();$('pFloors').value=4;$('pVoltage').value=400;renderProjects()});
+list.className='';recent.className='';ps.slice().reverse().forEach((p,i)=>{const card=document.createElement('div');card.className='project-card';const title=document.createElement('strong');title.textContent=p.name;const meta=document.createElement('small');meta.textContent=[p.type,p.area?fmt(p.area)+' مترمربع':'زیربنا ثبت نشده',p.floors+' طبقه',p.supply,p.city,StandardProfiles.get(p.standardProfile||'iec').label].filter(Boolean).join(' · ');const del=document.createElement('button');del.className='btn alt';del.textContent='حذف';del.style.marginTop='8px';del.addEventListener('click',()=>{if(confirm('این پروژه از حافظه همین مرورگر حذف شود؟')){const all=getProjects();all.splice(all.findIndex(x=>x.id===p.id),1);setProjects(all);renderProjects()}});card.append(title,meta,del);list.append(card);if(i<3){const mini=document.createElement('div');mini.className='project-card';const t=document.createElement('strong');t.textContent=p.name;const m=document.createElement('small');m.textContent=p.type+' · '+p.floors+' طبقه';mini.append(t,m);recent.append(mini)}});if(document.documentElement.lang==='en')setMohandesLanguage('en')}
+$('projectForm').addEventListener('submit',e=>{e.preventDefault();const name=$('pName').value.trim(),area=$('pArea').value===''?null:Number($('pArea').value),floors=num('pFloors'),voltage=num('pVoltage');if(!name||floors<1||voltage<=0||(area!==null&&area<0)){ $('formMessage').textContent='لطفاً ورودی‌ها را بررسی کنید.';return}const p={id:Date.now().toString(),name,type:$('pType').value,area,floors,supply:$('pSupply').value,voltage,city:$('pCity').value.trim(),standardProfile:getSelectedStandardProfile().id,created:new Date().toISOString()};const all=getProjects();all.push(p);if(!setProjects(all)){$('formMessage').textContent='ذخیره‌سازی مرورگر در دسترس نیست؛ فضای ذخیره‌سازی را بررسی کنید.';return}$('formMessage').textContent='پروژه با موفقیت در همین مرورگر ذخیره شد.';e.target.reset();$('pFloors').value=4;$('pVoltage').value=400;renderProjects()});
 $('calcCurrent').addEventListener('click',()=>{const p=num('power'),v=num('voltage'),f=num('pf'),ph=num('phase');if(!valid(p,v,f)||f>1)return alert('توان، ولتاژ و ضریب توان را بررسی کنید.');const i=ElectricalCore.currentFromPower({powerW:p,voltageV:v,powerFactor:f,phase:ph});show('currentResult',fmt(i)+' آمپر','موتور محاسباتی مهندس‌یار · جریان تقریبی با فرض بار متعادل',{inputs:['توان اکتیو: '+fmt(p)+' W','ولتاژ: '+fmt(v)+' V','ضریب توان: '+fmt(f),'شبکه: '+(ph===1?'تک‌فاز':'سه‌فاز')],formula:ph===1?'I = P / (U × cosφ)':'I = P / (√3 × Uline × cosφ)',assumptions:['شبکه سه‌فاز در حالت متعادل فرض شده است.','تلفات، هارمونیک‌ها و تغییرات ولتاژ در این رابطه لحاظ نشده‌اند.']});});
 $('calcPower').addEventListener('click',()=>{const i=num('amps'),v=num('pVoltage'),f=num('pPf'),ph=num('pPhase');if(!valid(i,v,f)||f>1)return alert('جریان، ولتاژ و ضریب توان را بررسی کنید.');const p=ElectricalCore.powerFromCurrent({currentA:i,voltageV:v,powerFactor:f,phase:ph});show('powerResult',fmt(p/1000)+' کیلووات',fmt(p)+' وات توان اکتیو تقریبی',{inputs:['جریان: '+fmt(i)+' A','ولتاژ: '+fmt(v)+' V','ضریب توان: '+fmt(f),'شبکه: '+(ph===1?'تک‌فاز':'سه‌فاز')],formula:ph===1?'P = U × I × cosφ':'P = √3 × Uline × I × cosφ',assumptions:['شبکه سه‌فاز در حالت متعادل فرض شده است.','توان محاسبه‌شده اکتیو است؛ توان ظاهری یا راکتیو نیست.']});});
 $('runDemand').addEventListener('click',()=>{const p=num('loadKw'),k=num('simFactor'),f=num('dPf'),v=num('dV'),ph=num('dPh');if(!valid(p,f,v)||f>1||k<0||k>1||!Number.isFinite(k))return alert('مقادیر را بررسی کنید؛ ضریب هم‌زمانی باید بین صفر و یک باشد.');const r=ElectricalCore.demand({installedPowerKW:p,simultaneity:k,powerFactor:f,voltageV:v,phase:ph});show('demandResult',fmt(r.demandKW)+' کیلووات دیماند برآوردی','جریان متناظر: '+fmt(r.currentA)+' آمپر · بار نصب‌شده: '+fmt(p)+' kW · ضریب هم‌زمانی واردشده: '+fmt(k)+'. این ضریب، ورودی طراح است و از مقررات استخراج نشده است.',{inputs:['بار نصب‌شده: '+fmt(p)+' kW','ضریب هم‌زمانی: '+fmt(k),'ضریب توان: '+fmt(f),'ولتاژ: '+fmt(v)+' V','شبکه: '+(ph===1?'تک‌فاز':'سه‌فاز')],formula:'Pdem = Pinstalled × ksim ; I = Pdem / (U × cosφ) [1φ] یا Pdem / (√3 × Uline × cosφ) [3φ]',assumptions:['ضریب هم‌زمانی صرفاً ورودی کاربر/طراح است و مقدار مقرراتی پیش‌فرض نیست.','بار سه‌فاز متعادل فرض شده است.','این نتیجه ظرفیت انشعاب یا کلید حفاظتی را تعیین نمی‌کند.']});});
@@ -153,6 +167,8 @@ $('backupFile').addEventListener('change',async e=>{
  }catch(err){$('backupMessage').textContent='خطا در بازیابی: '+err.message;}
  finally{e.target.value='';}
 });
+$('standardProfile').addEventListener('change',e=>setSelectedStandardProfile(e.target.value));
+updateStandardProfileUI();
 renderProjects();
 if(currentLanguage==='en')setLanguage('en');
 </script>
