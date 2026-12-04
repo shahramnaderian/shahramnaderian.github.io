@@ -167,6 +167,8 @@ $('backupFile').addEventListener('change',async e=>{
  }catch(err){$('backupMessage').textContent='خطا در بازیابی: '+err.message;}
  finally{e.target.value='';}
 });
+$('standardProfile').addEventListener('change',e=>setSelectedStandardProfile(e.target.value));
+updateStandardProfileUI();
 renderProjects();
 if(currentLanguage==='en')setLanguage('en');
 </script>
