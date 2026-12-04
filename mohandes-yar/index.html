@@ -107,7 +107,9 @@ function show(id,title,detail='',report=null){
 function renderCalculationReport(report){
  const section=$('calculationReport');section.replaceChildren();section.hidden=false;
  const heading=document.createElement('h2');heading.textContent='گزارش محاسباتی مهندس‌یار برق';section.append(heading);
+ const profile=StandardProfiles.get(report.standardProfile||getSelectedStandardProfile().id);
  const sub=document.createElement('p');sub.textContent=report.title+' · نسخه MVP 0.4 · زمان تولید: '+new Date(report.generatedAt).toLocaleString('fa-IR');section.append(sub);
+ const profileLine=document.createElement('p');profileLine.textContent='پروفایل انتخاب‌شده: '+profile.label+' — '+profile.dataStatus;section.append(profileLine);
  const resultHeading=document.createElement('h3');resultHeading.textContent='نتیجه';section.append(resultHeading);
  const result=document.createElement('p');result.textContent=report.displayResult+' — '+report.detail;section.append(result);
  const inputHeading=document.createElement('h3');inputHeading.textContent='ورودی‌ها و واحدها';section.append(inputHeading);
@@ -117,7 +119,7 @@ function renderCalculationReport(report){
  const assumptionHeading=document.createElement('h3');assumptionHeading.textContent='فرض‌ها و محدودیت‌ها';section.append(assumptionHeading);
  const assumptions=document.createElement('ul');(report.assumptions||[]).forEach(item=>{const li=document.createElement('li');li.textContent=item;assumptions.append(li)});section.append(assumptions);
  const sourceHeading=document.createElement('h3');sourceHeading.textContent='مبنای مقرراتی و بازبینی';section.append(sourceHeading);
- const source=document.createElement('p');source.textContent='در این محاسبه از جدول یا حد مقرراتیِ تأییدشده استفاده نشده است. منبع مقرراتی: ثبت نشده. وضعیت: محاسبه مقدماتی و نیازمند بازبینی مهندس مسئول.';section.append(source);
+ const source=document.createElement('p');source.textContent='پروفایل انتخاب‌شده: '+profile.label+'. منابع ثبت‌شده: '+profile.references.join('؛ ')+'. در این نسخه هنوز هیچ جدول ظرفیت جریان، ضریب تصحیح یا حد حفاظتی از این منابع به موتور محاسبات متصل نشده است. وضعیت: محاسبه مقدماتی و نیازمند بازبینی مهندس مسئول.';section.append(source);
  const actions=document.createElement('div');actions.className='actions';const print=document.createElement('button');print.type='button';print.className='btn';print.textContent='چاپ / ذخیره PDF';print.addEventListener('click',()=>{document.body.classList.add('report-print');window.print()});const close=document.createElement('button');close.type='button';close.className='btn alt';close.textContent='بستن گزارش';close.addEventListener('click',()=>{section.hidden=true;document.body.classList.remove('report-print')});actions.append(print,close);section.append(actions);
  section.scrollIntoView({behavior:'smooth',block:'start'});
 }
