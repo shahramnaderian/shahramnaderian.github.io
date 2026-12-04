@@ -7,15 +7,26 @@
    id:"iec",
    label:"بین‌المللی — IEC",
    description:"پروفایل بین‌المللی برای سازمان‌دهی قواعد بر مبنای استانداردهای IEC؛ نسخه و بند هر قاعده باید پیش از استفاده ثبت و بازبینی شود.",
-   dataStatus:"فراداده اولیه ثبت شده؛ جداول و قواعد اجرایی هنوز بارگذاری/تأیید نشده‌اند.",
-   references:Object.freeze(["IEC 60364 (تأسیسات الکتریکی ساختمان)","IEC 60287 (محاسبه ظرفیت جریان کابل)","IEC 60228 (هادی‌های کابل)"])
+   dataStatus:"فراداده چند سند از کاتالوگ رسمی IEC ثبت شده است؛ قواعد عددی و جداول هنوز به موتور متصل نشده‌اند.",
+   references:Object.freeze(["IEC 60364-5-52:2009+AMD1:2024 CSV","IEC 60364-4-43:2023","IEC 60287-1-1:2023","IEC 60228:2023","IEC 60949:1988"]),
+   documents:Object.freeze([
+    Object.freeze({id:"IEC 60364-5-52:2009+AMD1:2024 CSV",title:"Low-voltage electrical installations — Wiring systems",edition:"3.1",published:"2024-11-22",publisher:"International Electrotechnical Commission (IEC)",sourceType:"official-catalog",sourceUrl:"https://webstore.iec.ch/en/publication/103734",verification:"فراداده و دامنه از کاتالوگ رسمی IEC بررسی شده است.",scope:"انتخاب و نصب سیستم‌های سیم‌کشی؛ شامل ملاحظات انتخاب کابل و افت ولتاژ.",status:"metadata-verified-rules-not-implemented"}),
+    Object.freeze({id:"IEC 60364-4-43:2023",title:"Protection for safety — Protection against overcurrent",edition:"4.0",published:"2023-07-19",publisher:"International Electrotechnical Commission (IEC)",sourceType:"official-catalog",sourceUrl:"https://webstore.iec.ch/en/publication/28432",verification:"فراداده و دامنه از کاتالوگ رسمی IEC بررسی شده است.",scope:"حفاظت هادی‌ها در برابر اضافه‌جریان و هماهنگی اقدامات حفاظتی.",status:"metadata-verified-rules-not-implemented"}),
+    Object.freeze({id:"IEC 60287-1-1:2023",title:"Electric cables — Calculation of the current rating — Current rating equations and losses",edition:"3.0",published:"2023-05-22",publisher:"International Electrotechnical Commission (IEC)",sourceType:"official-catalog",sourceUrl:"https://webstore.iec.ch/en/publication/68118",verification:"فراداده و دامنه از کاتالوگ رسمی IEC بررسی شده است.",scope:"ظرفیت جریان حالت پایدار؛ وابسته به ساختار کابل و شرایط محیط نصب.",status:"metadata-verified-rules-not-implemented"}),
+    Object.freeze({id:"IEC 60228:2023",title:"Conductors of insulated cables",edition:"4.0",published:"2023-12-11",publisher:"International Electrotechnical Commission (IEC)",sourceType:"official-catalog",sourceUrl:"https://webstore.iec.ch/en/publication/71891",verification:"فراداده و دامنه از کاتالوگ رسمی IEC بررسی شده است.",scope:"سطح مقطع اسمی، ساختار رشته‌ها و مقاومت هادی.",status:"metadata-verified-rules-not-implemented"}),
+    Object.freeze({id:"IEC 60949:1988",title:"Calculation of thermally permissible short-circuit currents, taking into account non-adiabatic heating effects",edition:"1.0",published:"1988-11-25",publisher:"International Electrotechnical Commission (IEC)",sourceType:"official-catalog",sourceUrl:"https://webstore.iec.ch/en/publication/4016",verification:"صفحهٔ رسمی کاتالوگ IEC و دامنهٔ سند بررسی شده؛ تناسب آن با همه انواع کابل و نسخه‌های ملی باید در طراحی قاعده بررسی شود.",scope:"محاسبه جریان اتصال کوتاه مجاز حرارتی با درنظرگرفتن اثرات غیرآدیاباتیک.",status:"metadata-verified-rules-not-implemented"})
+   ])
   }),
   iran:Object.freeze({
    id:"iran",
    label:"ایران — مقررات ملی و استانداردهای ملی",
    description:"پروفایل ایران برای مقررات ملی ساختمان و استانداردهای ملی مرتبط؛ ویرایش لازم‌الاجرا و اصلاحیه‌ها باید از مرجع رسمی تأیید شوند.",
-   dataStatus:"مبحث ۱۳ و خانواده استانداردهای ملی به‌عنوان منابع نامزد ثبت شده‌اند؛ وضعیت آخرین ویرایش و بندها نیازمند تأیید رسمی است.",
-   references:Object.freeze(["مبحث ۱۳ مقررات ملی ساختمان (ویرایش لازم‌الاجرا نیازمند تأیید)","استانداردهای ملی INSO (شماره و ویرایش هر سند نیازمند تأیید)"])
+   dataStatus:"مبحث ۱۳ ویرایش سوم (۱۳۹۵) به‌عنوان منبع نامزد با مشخصات کتاب‌شناختی بررسی شده؛ دسترسی مستقیم رسمی و وضعیت غلط‌نامه/اصلاحیه‌ها هنوز تأیید نشده است.",
+   references:Object.freeze(["مبحث ۱۳ مقررات ملی ساختمان — ویرایش سوم (۱۳۹۵)، وضعیت اصلاحیه‌ها نیازمند تأیید","استانداردهای ملی INSO — شماره و ویرایش هر سند تا استعلام رسمی ثبت نمی‌شود"]),
+   documents:Object.freeze([
+    Object.freeze({id:"IR-MB13-1395-ED3",title:"مبحث سیزدهم مقررات ملی ساختمان — طرح و اجرای تأسیسات برقی ساختمان‌ها",edition:"ویرایش سوم",published:"1395",publisher:"وزارت راه و شهرسازی؛ مرکز تحقیقات راه، مسکن و شهرسازی؛ دفتر تدوین مقررات ملی ساختمان",sourceType:"third-party-copy-of-government-publication",sourceUrl:"https://dl16.acedco.com/0%3A/BiuldingRules/Mabhas-13-1395-V3.pdf",verification:"صفحه عنوان و مشخصات کتاب‌شناختی نسخه میزبانی‌شده بررسی شده است؛ این نشانی میزبان رسمی دولت نیست و اصالت فایل، آخرین اصلاحیه‌ها و وضعیت لازم‌الاجرا باید از دفتر مقررات ملی ساختمان استعلام شود.",scope:"مقررات طراحی و اجرای تأسیسات برقی ساختمان‌ها؛ دامنه فصل‌ها و جداول باید از نسخه رسمی و اصلاح‌شده استخراج شود.",status:"candidate-source-official-currentness-unverified"}),
+    Object.freeze({id:"IR-INSO-ELECTRICAL-CABLE-STANDARDS",title:"استانداردهای ملی ایران مرتبط با سیم و کابل",edition:"شماره و ویرایش تعیین نشده",published:null,publisher:"سازمان ملی استاندارد ایران (INSO)",sourceType:"official-catalog-entry-pending",sourceUrl:"https://www.inso.gov.ir/",verification:"شماره استاندارد، عنوان رسمی، ویرایش معتبر و وضعیت اعتبار هنوز از کاتالوگ رسمی استعلام نشده؛ هیچ قاعده‌ای از این ردیف قابل اجرا نیست.",scope:"مشخصات محصول، هادی، عایق و آزمون‌های سیم و کابل؛ هر استاندارد باید جداگانه شناسایی شود.",status:"unverified-do-not-use"})
+   ])
   })
  };
  function get(id){return profiles[id]||profiles.iec}
