@@ -13,3 +13,6 @@ test("cable takeoff includes waste",()=>{const r=core.cableTakeoff({runs:12,leng
 test("rejects invalid power factor",()=>assert.throws(()=>core.currentFromPower({powerW:1000,voltageV:230,powerFactor:1.2,phase:1}),RangeError));
 test("rejects invalid phase",()=>assert.throws(()=>core.currentFromPower({powerW:1000,voltageV:230,powerFactor:1,phase:2}),RangeError));
 test("rejects negative simultaneity",()=>assert.throws(()=>core.demand({installedPowerKW:10,simultaneity:-.1,voltageV:400,phase:3}),RangeError));
+
+test("voltage-drop assessment uses the project-provided limit",()=>{assert.equal(core.assessVoltageDrop({dropPercent:2.5,limitPercent:3}).status,"within-limit");assert.equal(core.assessVoltageDrop({dropPercent:3.5,limitPercent:3}).status,"above-limit");assert.equal(core.assessVoltageDrop({dropPercent:3,limitPercent:3}).marginPercent,0)});
+test("voltage-drop assessment rejects invalid limits",()=>assert.throws(()=>core.assessVoltageDrop({dropPercent:2,limitPercent:0}),RangeError));
