@@ -1,0 +1,39 @@
+name: SEO checks
+
+on:
+  push:
+    paths:
+      - "index.html"
+      - "mohandes-yar/**"
+      - "robots.txt"
+      - "sitemap.xml"
+      - "scripts/check_seo.py"
+      - ".github/workflows/seo-check.yml"
+  pull_request:
+    paths:
+      - "index.html"
+      - "mohandes-yar/**"
+      - "robots.txt"
+      - "sitemap.xml"
+      - "scripts/check_seo.py"
+      - ".github/workflows/seo-check.yml"
+  schedule:
+    - cron: "23 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  seo:
+    name: Validate SEO basics
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check page metadata, structured data and sitemap
+        run: python scripts/check_seo.py
